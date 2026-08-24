@@ -161,6 +161,39 @@ before changing network or MQTT settings.
 The Local App workflow under `/addons` remains available for development but is
 not required for normal release installation.
 
+## Upgrade to v0.22.0
+
+v0.22.0 freezes Milestones 26.1 through 26.16: authenticated direct-TLS LAN
+dashboard access, the capability and field-parity audit, the local interactive
+Favorites Workspace editor, complete web snapshot presentation, bounded battery
+lifecycle handling, expanded Home Assistant state and responsive scanner-style
+cards, exact semantic controls, Tone-Out parity, and modular built-in and
+managed themes for web, Home Assistant, and terminal interfaces.
+
+The compatibility-sensitive Python distribution and import package remain
+`sds200`, while the command remains `sdsctl`. Upgrade the Python package with:
+
+```bash
+python -m pip install --upgrade "sds200==0.22.0"
+sdsctl --version
+```
+
+For the generic container, prefer the immutable exact release image:
+
+```bash
+docker pull theboyd78/sdsctl:0.22.0
+```
+
+`theboyd78/sdsctl:latest` follows the newest successfully published release, but
+the exact version tag is recommended for reproducible deployments.
+Repository-root `compose.yaml` and `compose.usb.yaml` remain source-built and do
+not switch automatically to the Docker Hub image.
+
+The Home Assistant App version tracks 0.22.0 while preserving its
+compatibility-sensitive `sds200` name, slug, GHCR image identity, MQTT entity
+identities, and bundled card custom elements. Upgrade the repository-managed App
+through Home Assistant after the matching release images have published.
+
 ## Upgrade to v0.21.0
 
 v0.21.0 is the first release after v0.20.2 and freezes the completed Milestones
@@ -208,19 +241,22 @@ directory remains media-relative and the default still resolves to:
 /media/sdsctl/recordings
 ```
 
-The App installs the bundled read-only SDS200 Lovelace card at
-`/local/sds200/sds200-card.js`. Register that path once under
+The App installs the unchanged compact card at
+`/local/sds200/sds200-card.js` and the additive responsive display card at
+`/local/sds200/sds200-display-card.js`. Register each desired path once under
 **Settings > Dashboards > Resources** as a JavaScript Module. If the App had to
 create Home Assistant's `www` directory for the first time, restart Home
-Assistant Core once before registering the `/local` resource. Then add
-**SDS200 Scanner** from the card picker and use its graphical editor to choose
-the SDS200 Discovery state entities.
+Assistant Core once before registering the `/local` resources. Add **SDS200
+Scanner** or **SDS200 Display** from the picker and use its graphical editor to
+choose the SDS200 Discovery state entities. The display card also selects one of
+five layouts, three palettes, and Card or viewport-bounded 4:3 fit.
 
-The MQTT-discovered SDS200 device now contains seventeen components: the existing
-ten state/diagnostic components plus System, Department, Site, and Channel Hold
-switches and Previous Channel, Next Channel, and Reconnect Scanner buttons. The
-seven controls use a dedicated bounded Home Assistant adapter; the App still
-does not enable the generic daemon MQTT request-envelope command topic.
+The MQTT-discovered SDS200 device now contains twenty-one components: fourteen
+state/diagnostic components, including optional Site, Frequency, Modulation, and
+Service Type sensors, plus System, Department, Site, and Channel Hold switches
+and Previous Channel, Next Channel, and Reconnect Scanner buttons. The seven
+controls use a dedicated bounded Home Assistant adapter; the App still does not
+enable the generic daemon MQTT request-envelope command topic.
 
 Existing v0.20.1 recordings and configuration remain in the same Home Assistant
 media/configuration locations. Back up important configuration and recordings
