@@ -25,9 +25,8 @@ The project is not affiliated with or endorsed by Uniden.
   — full-screen monitoring, controls, recording, and playback.
 - [Network audio guide](https://github.com/stevenboyd78/sdsctl/blob/main/docs/audio.md)
   — SDS200 playback, recording, Broadcastify, and Asterisk integration.
-- [Web dashboard guide](https://github.com/stevenboyd78/sdsctl/blob/main/docs/web-dashboard.md)
-  — loopback browser monitoring, live events, audio playback, recording, and
-  finalized-WAV playback/download.
+- [Web dashboard](Web-Dashboard.md) — visual guide to the responsive five-pane
+  workspace, six themes, live monitoring, controls, audio, and recordings.
 - [Home Assistant App guide](https://github.com/stevenboyd78/sdsctl/blob/main/docs/home-assistant-app.md)
   — repository installation, Ingress, scanner controls, audio, persistent
   recordings, MQTT Discovery, and security boundaries.
@@ -102,7 +101,8 @@ connection. Current browser workflows include ordered live updates, explicit
 audio playback, daemon-owned recording, and safe playback/download of finalized
 recordings.
 
-See the canonical
+See the visual [Web dashboard](Web-Dashboard.md) page for the workspace and theme
+gallery, and the canonical
 [web dashboard guide](https://github.com/stevenboyd78/sdsctl/blob/main/docs/web-dashboard.md)
 for security boundaries and exact behavior.
 
@@ -118,9 +118,10 @@ Assistant media storage, and publishes UDP `50000` for SDS200 RTP audio. The
 default recording library is `/media/sdsctl/recordings`; the media-relative
 `recording_directory` option can select another location below `/media`.
 
-Home Assistant MQTT Discovery exposes fourteen state/diagnostic components,
-including optional Site, Frequency, Modulation, and Service Type sensors, plus
-seven bounded scanner controls: System, Department, Site, and Channel Hold
+Home Assistant MQTT Discovery exposes seventeen state/diagnostic components,
+including fixed Screen Kind and optional Site, Frequency, Modulation, Service
+Type, and configured Tone-Out Tone A and Tone B sensors, plus seven bounded
+scanner controls: System, Department, Site, and Channel Hold
 switches and Previous Channel, Next Channel, and Reconnect Scanner buttons. The
 App keeps the generic daemon MQTT request-envelope command input disabled.
 
@@ -128,8 +129,9 @@ The App installs two first-party read-only Lovelace resources:
 `/local/sds200/sds200-card.js` for the unchanged compact **SDS200 Scanner** card
 and `/local/sds200/sds200-display-card.js` for **SDS200 Display**. Register each
 desired resource once under **Settings > Dashboards > Resources** as a JavaScript
-Module. The display card provides five scanner-style layouts, three palettes,
-and a viewport-bounded 4:3 fit over the same fourteen Discovery entities.
+Module. The display card provides five explicit scanner-style layouts plus an
+opt-in Auto layout, three palettes, and a viewport-bounded 4:3 fit. Auto uses
+Screen Kind with a configurable Simple or Detail scanning fallback.
 Scanner controls remain standard Home Assistant entities rather than a
 transport inside either card.
 
